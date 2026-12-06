@@ -1,0 +1,13 @@
+node_modules/
+build/
+.gradle/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+.env
+*.bak
+*.bak-*
+*.orig-*
+*.log
+*.zip

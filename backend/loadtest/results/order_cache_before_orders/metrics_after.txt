@@ -1,0 +1,6 @@
+menu.hit=694.0
+menu.miss=950.0
+restaurantList.hit=1640.0
+restaurantList.miss=5.0
+cart.hit=0.0
+cart.miss=1644.0

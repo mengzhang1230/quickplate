@@ -1,0 +1,4 @@
+menu.hit=n/a
+menu.miss=n/a
+restaurants.hit=n/a
+restaurants.miss=n/a

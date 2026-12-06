@@ -1,0 +1,38 @@
+logging:
+  level:
+    org.apache.coyote.http11.Http11InputBuffer: TRACE # Incoming HTTP requests
+    org.springframework.jdbc.datasource.init: DEBUG
+    org.springframework.jdbc.core: DEBUG # SQL
+
+
+spring:
+  cache:
+    # 启动时就声明缓存名，Actuator 才会为它们注册 cache.gets 等指标
+    cache-names: restaurantList,restaurants,menu,cart
+    caffeine:
+      # recordStats: 统计命中/未命中；maximumSize: 防止缓存无限增长
+      spec: maximumSize=500,expireAfterWrite=60s,recordStats
+
+  jackson:
+    default-property-inclusion: non_null
+    property-naming-strategy: SNAKE_CASE
+
+
+  datasource:
+    url: jdbc:postgresql://${DATABASE_URL:localhost}:${DATABASE_PORT:5432}/onlineorder
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:secret}
+    driver-class-name: org.postgresql.Driver
+
+
+  sql:
+    init:
+      mode: ${INIT_DB:always}
+      schema-locations: "classpath:database-init.sql"
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,caches
